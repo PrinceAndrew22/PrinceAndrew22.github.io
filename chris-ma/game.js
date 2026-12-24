@@ -110,12 +110,13 @@ function randomBelow(n) {
   do crypto.getRandomValues(buf); while (buf[0] >= limit);
   return buf[0] % n;
 }
-// Shuffle until nobody has their own name. Every valid result is equally likely.
+// Shuffle until nobody has their own name and no two people have each other.
+// Every valid result is equally likely.
 function pickChits(n) {
   const a = Array.from({ length: n }, (_, i) => i);
   do {
     for (let i = n - 1; i > 0; i--) { const j = randomBelow(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
-  } while (a.some((v, i) => v === i));
+  } while (a.some((v, i) => v === i || a[v] === i));
   return a;
 }
 
@@ -314,7 +315,7 @@ function hostScreen(id, notice) {
           } }, "Draw again")
         ] : [
           el("p", { class: "small" }, g.stale ? "A friend joined again with a new key. Draw again so their chit opens, then send the new link."
-            : ready ? "Nobody can get their own name. You won't see the list."
+            : ready ? "Nobody gets their own name, and your Chris Child can't be your Chris Ma. You won't see the list."
             : `Waiting for ${waiting.length > 3 ? waiting.length + " friends" : new Intl.ListFormat("en").format(waiting)}.`),
           el("div", { class: "actions" }, el("button", { class: "btn", type: "button", disabled: !ready, onclick: e => { e.target.disabled = true; draw(); } }, "Draw the chits"))
         ])),
