@@ -1,0 +1,151 @@
+@font-face { font-family: "Baloo Thambi 2"; src: url(fonts/baloo-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Baloo Thambi 2"; src: url(fonts/baloo-tamil.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC; }
+@font-face { font-family: "Kalam"; src: url(fonts/kalam-latin.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --night: #0c2f4f;
+  --night-soft: #1b4a74;
+  --lamp: #ffc531;
+  --pink: #e23d77;
+  --paper: #fcfdff;
+  --rule: #c3d6ee;
+  --ink: #16283a;
+  --pen: #2238b8;
+  --mist: #c9dcee;
+  --line: 48px;
+  --hand: "Kalam", "Baloo Thambi 2", cursive;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font: 500 18px/1.5 "Baloo Thambi 2", system-ui, sans-serif;
+}
+.page { max-width: 1040px; margin: 0 auto; padding: 0 20px 64px; }
+main { outline: none; max-width: 520px; margin: 0 auto; }
+h1, h2, p, ol, ul { margin: 0; }
+h1 { font-size: clamp(2.3rem, 10.5vw, 3.5rem); line-height: 1.02; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: 1.4rem; line-height: 1.2; font-weight: 700; }
+.lead { margin-top: 12px; color: var(--mist); font-size: 1.1rem; }
+.small { font-size: .95rem; color: var(--mist); }
+strong { font-weight: 700; color: var(--lamp); }
+
+/* The paper star: one point for each player, lit when they join */
+.lantern { width: 190px; margin: 0 auto 20px; }
+.lantern svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lantern path { transition: fill .5s; }
+
+/* Notebook paper */
+.sheet {
+  margin-top: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.sheet::before { content: ""; position: absolute; inset: 0 auto 0 50px; width: 1.5px; background: var(--pink); opacity: .55; }
+.sheet .row {
+  display: flex; align-items: center;
+  min-height: var(--line);
+  border-bottom: 1.5px solid var(--rule);
+  padding: 0 14px 0 0;
+}
+.sheet .row:last-child { border-bottom: 0; }
+.sheet .num { width: 50px; flex: none; text-align: center; font-weight: 600; color: #52677c; }
+.sheet .body { flex: 1; min-width: 0; padding-left: 14px; }
+.hand { font-family: var(--hand); font-weight: 700; color: var(--pen); font-size: 1.3rem; line-height: 1.3; overflow-wrap: anywhere; }
+.sheet input {
+  flex: 1; min-width: 0; width: 100%; height: var(--line); border: 0; background: transparent; padding: 0 0 0 14px;
+  font-family: var(--hand); font-weight: 700; font-size: 1.3rem; color: var(--pen);
+}
+.sheet input::placeholder { color: #66788a; font: 500 1.05rem "Baloo Thambi 2", sans-serif; }
+.sheet input:focus { outline: none; background: #eaf1ff; box-shadow: inset 0 -3px 0 var(--pen); }
+.sheet .state { margin-left: auto; padding-left: 10px; flex: none; font-size: .98rem; color: #52677c; }
+.sheet .state.in { color: #0c6b45; font-weight: 700; }
+.sheet button.row { width: 100%; border: 0; border-bottom: 1.5px solid var(--rule); background: transparent; text-align: left; cursor: pointer; border-radius: 0; font: inherit; color: inherit; }
+.sheet button.row:hover, .sheet button.row:focus-visible { background: #eaf1ff; }
+
+.count { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.count label { font-weight: 700; font-size: 1.15rem; margin-right: auto; }
+.count output { font-weight: 800; font-size: 1.8rem; min-width: 1.6em; text-align: center; line-height: 1; }
+.count button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--mist); background: transparent; color: var(--paper); font: 700 1.6rem/1 "Baloo Thambi 2", sans-serif; cursor: pointer; }
+.count button:disabled { opacity: .35; cursor: default; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 56px; padding: 10px 20px;
+  border: 0; border-radius: 28px; cursor: pointer;
+  background: var(--lamp); color: #2a1c00;
+  font: 700 1.15rem/1.2 "Baloo Thambi 2", sans-serif; text-align: center; text-decoration: none;
+}
+.btn:hover { background: #ffd565; }
+.btn:disabled { background: var(--night-soft); color: #a9c3da; cursor: default; }
+.btn.quiet { background: transparent; color: var(--paper); border: 2px solid var(--mist); }
+.btn.quiet:hover { background: var(--night-soft); }
+.actions { display: grid; gap: 12px; margin-top: 20px; }
+.text { background: none; border: 0; padding: 8px 0; font: 600 1rem "Baloo Thambi 2", sans-serif; color: var(--mist); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-align: left; }
+.text:hover { color: var(--paper); }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+
+.steps { list-style: none; padding: 0; margin-top: 32px; }
+.steps > li { padding: 24px 0; border-top: 2px solid var(--night-soft); }
+.steps h2 + p { margin-top: 6px; }
+.steps .sheet { margin-top: 18px; }
+.how { margin-top: 48px; padding-top: 28px; border-top: 2px solid var(--night-soft); }
+.how ol { padding-left: 1.2em; margin-top: 10px; color: var(--mist); }
+.how li { margin-top: 8px; padding-left: 4px; }
+.how p { margin-top: 16px; }
+.note { margin-top: 18px; padding: 14px 16px; background: var(--night-soft); border-radius: 4px; }
+.note .actions { margin-top: 12px; }
+.err { margin-top: 14px; color: #ffb3c9; font-weight: 600; }
+.err:empty { display: none; }
+textarea {
+  display: block; width: 100%; min-height: 84px; margin-top: 10px; padding: 12px 14px; border: 0; border-radius: 3px;
+  background: var(--paper); color: var(--ink); font: 500 1rem/1.4 "Baloo Thambi 2", sans-serif; resize: vertical;
+}
+details { margin-top: 16px; }
+summary { cursor: pointer; font-weight: 600; color: var(--mist); padding: 6px 0; }
+.foot { margin-top: 28px; display: grid; justify-items: start; }
+
+/* The folded chit */
+.chit { --h: 128px; position: relative; width: 100%; max-width: 400px; height: calc(var(--h) * 3); margin: 24px auto 0; perspective: 1100px; }
+.chit .strip { position: absolute; left: 0; right: 0; height: var(--h); transform-style: preserve-3d; }
+.chit .top { top: 0; transform-origin: 50% 100%; transform: rotateX(-180deg); transition: transform .7s cubic-bezier(.3,.7,.3,1) .0s; z-index: 3; }
+.chit .mid { top: var(--h); z-index: 1; }
+.chit .low { top: calc(var(--h) * 2); transform-origin: 50% 0; transform: rotateX(179deg); transition: transform .7s cubic-bezier(.3,.7,.3,1) .35s; z-index: 2; }
+.chit.open .top { transform: rotateX(0); }
+.chit.open .low { transform: rotateX(0); }
+.chit .face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px 18px 8px 62px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(90deg, transparent 47px, #ee9dbb 47px 48.5px, transparent 48.5px), repeating-linear-gradient(var(--paper) 0 calc(var(--h) / 3 - 1.5px), var(--rule) calc(var(--h) / 3 - 1.5px) calc(var(--h) / 3));
+  color: var(--ink);
+}
+.chit .back { transform: rotateX(180deg); background: #e9eff8; padding: 8px 18px; }
+.chit .mid .face { box-shadow: inset 0 9px 9px -9px #16283a66, inset 0 -9px 9px -9px #16283a66; }
+.chit .name { font-family: var(--hand); font-weight: 700; color: var(--pen); line-height: 1.1; overflow-wrap: anywhere; font-size: 2.9rem; }
+.chit .name.long { font-size: 1.8rem; }
+.chit .face p { font-weight: 600; font-size: 1.1rem; }
+.chit > button { position: absolute; z-index: 5; left: 0; right: 0; top: var(--h); height: var(--h); background: transparent; border: 0; cursor: pointer; }
+.chit.open > button { display: none; }
+.closed-only .chit { margin-top: calc(24px - 100px); margin-bottom: -100px; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--paper); color: var(--ink); font-weight: 700; padding: 10px 20px; border-radius: 24px; transition: opacity .2s, transform .2s; max-width: calc(100vw - 40px); text-align: center;
+}
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 900px) {
+  .page { display: grid; grid-template-columns: 1fr 520px; gap: 72px; padding-bottom: 96px; }
+  .lantern { width: 340px; margin: 0; position: sticky; top: 0; align-self: start; justify-self: center; }
+  main { margin: 0; padding-top: 88px; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
